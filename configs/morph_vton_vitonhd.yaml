@@ -1,0 +1,46 @@
+version: morph_vton_v1
+model:
+  precision: fp16
+  inpaint_model: pretrained_models/stable-diffusion-xl-1.0-inpainting-0.1
+  vae_model: pretrained_models/sdxl-vae-fp16-fix
+  cloth_model: pretrained_models/stable-diffusion-xl-base-1.0
+  unet_checkpoint: checkpoints/VTONHD/model/pytorch_model.bin
+hgsi:
+  inner_dim: 128
+  num_heads: 4
+  queries_by_channels:
+    '640': 64
+    '1280': 32
+  target_prefixes: [down_blocks., mid_block., up_blocks.]
+data:
+  root: data/vitonhd
+  train_folder: train
+  test_folder: test_fine
+  test_fine_mask_directory: agnostic-mask
+  test_coarse_mask_directory: agnostic-mask
+  test_coarse_folder: test_coarse
+training:
+  epochs: 8
+  height: 1024
+  width: 768
+  learning_rate: 0.00005
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  seed: 42
+  gradient_checkpointing: false
+  augmentation:
+    translation_probability: 0.5
+    translation_limit: 0.2
+    translation_ramp_epochs: 3
+    scale_probability: 0.3
+    scale_range: [0.9, 1.1]
+inference:
+  height: 1024
+  width: 768
+  steps: 30
+  seed: 42
+  guidance_scale: 2.0
+  guidance_scale_img: 4.5
+  guidance_scale_text: 7.5
+  intermediate_ratio: 0.5
+  use_repaint: true

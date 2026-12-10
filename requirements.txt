@@ -1,0 +1,25 @@
+--extra-index-url https://download.pytorch.org/whl/cu121
+
+torch==2.5.1+cu121
+torchvision==0.20.1+cu121
+torchaudio==2.5.1+cu121
+diffusers==0.25.0
+transformers==4.35.2
+huggingface_hub==0.25.2
+accelerate==0.31.0
+numpy==1.24.4
+opencv-python==4.8.0.74
+Pillow==11.3.0
+scipy==1.15.3
+omegaconf==2.3.0
+einops==0.8.1
+onnxruntime-gpu==1.19.2
+torchmetrics==1.2.0
+clean-fid==0.1.35
+scikit-image==0.25.2
+matplotlib==3.10.7
+tqdm==4.67.1
+safetensors==0.7.0
+ftfy==6.3.1
+peft==0.7.1
+pytest>=8,<9
